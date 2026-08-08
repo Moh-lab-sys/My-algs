@@ -56,7 +56,23 @@ Run from this folder:
 
 ```bash
 cd VLI
-python VLI.py
+python VLI.py        # visualizes encoding for 300
+python VLI.py 1024   # visualize any integer
+```
+
+### Visualization
+
+`visualize_vli(number)` prints a step-by-step walkthrough: the 32-bit binary, each 6-bit chunk as it is extracted, the running encoded result, and when the algorithm stops.
+
+```python
+from VLI import visualize_vli, VLI
+
+visualize_vli(300)
+# Step 1 — extract 6-bit chunk ...
+# Step 2 — extract 6-bit chunk ...
+# Final encoding: 000010010110
+
+print(VLI(300))  # 000010010110
 ```
 
 ## API
@@ -67,6 +83,13 @@ python VLI.py
 |-----------|------|-------------|
 | `number`  | `int` | The integer to encode (supports negative values). |
 | **Returns** | `str` | The VLI-encoded binary string. |
+
+### `visualize_vli(number) -> str`
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `number`  | `int` | The integer to encode and visualize. |
+| **Returns** | `str` | The VLI-encoded binary string (same as `VLI`). Prints steps to stdout. |
 
 ## Complexity
 
