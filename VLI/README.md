@@ -56,23 +56,18 @@ Run from this folder:
 
 ```bash
 cd VLI
-python VLI.py        # visualizes encoding for 300
-python VLI.py 1024   # visualize any integer
+python VLI.py        # runs your original demo: VLI(300)
 ```
 
 ### Visualization
 
-`visualize_vli(number)` prints a step-by-step walkthrough: the 32-bit binary, each 6-bit chunk as it is extracted, the running encoded result, and when the algorithm stops.
+Call `visualize_vli(number)` separately — your `VLI` function is unchanged.
 
 ```python
 from VLI import visualize_vli, VLI
 
-visualize_vli(300)
-# Step 1 — extract 6-bit chunk ...
-# Step 2 — extract 6-bit chunk ...
-# Final encoding: 000010010110
-
-print(VLI(300))  # 000010010110
+visualize_vli(300)   # step-by-step walkthrough
+print(VLI(300))      # your original encoding
 ```
 
 ## API
